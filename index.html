@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvisiSure - Invisible Insurance Engine</title>
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="no-scroll">
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Full Screen Intro Overlay -->
+    <div id="intro-overlay">
+      <div class="ai-popup hidden" id="aiPopup">
+        <div class="ai-header">
+          <div class="ai-avatar pulse-bg">AI</div>
+          <span>InvisiSure Assistant</span>
+        </div>
+        <div class="chat-area" id="chatArea">
+          <!-- Chat messages go here via JS -->
+        </div>
+        <div class="choices" id="choicesContainer" style="display: none;">
+          <button class="choice-btn" data-scenario="cab">Book a Cab</button>
+          <button class="choice-btn" data-scenario="travel">Travel</button>
+          <button class="choice-btn" data-scenario="phone">Buy a Phone</button>
+        </div>
+        
+        <div id="demoSequence" class="demo-sequence" style="display: none;">
+          <div class="seq-step" id="seq1"></div>
+          <div class="seq-step text-green" id="seq2"></div>
+          <div class="seq-step text-danger" id="seq3"></div>
+          <div class="seq-step text-glow" id="seq4"></div>
+          
+          <button id="exploreBtn" class="btn-primary glow-pulse" style="display:none; margin-top: 20px; width: 100%;">Explore InvisiSure</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Background Mesh Gradients -->
+    <div class="mesh-bg">
+      <canvas id="particle-canvas"></canvas>
+      <div class="gradient-blob b-1"></div>
+      <div class="gradient-blob b-2"></div>
+      <div class="gradient-blob b-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Minimal Nav -->
+    <nav class="top-nav">
+      <div class="logo">Invisi<span>Sure</span></div>
+      <div class="nav-links">
+        <a href="#how-it-works">How We Work</a>
+        <a href="#impact">Coverage</a>
+        <button class="btn-primary">Connect API</button>
+      </div>
+    </nav>
+
+    <!-- Persistent Floating User Profile (Right Side) -->
+    <aside class="floating-profile" id="userProfile">
+      <div class="user-header">
+        <div class="avatar">
+          <img src="" alt="Alex D" id="userAvatar" style="display:none" />
+          <div class="avatar-placeholder">AD</div>
+        </div>
+        <div class="user-info">
+          <h3>Alex Demo</h3>
+          <p class="role">Live Simulation</p>
+        </div>
+      </div>
+      
+      <div class="status-panel">
+        <div class="activity-feed">
+          <span class="pulse-dot"></span>
+          <p id="liveActivityText">Idle Mode...</p>
+        </div>
+        
+        <div class="trust-meter">
+          <label>AI Trust Score</label>
+          <div class="meter-bar">
+            <div class="meter-fill" id="trustMeterFill" style="width: 85%;"></div>
+          </div>
+          <p class="trust-value"><span id="trustValue">85</span>/100</p>
+        </div>
+        
+        <div class="insurance-status">
+          <div class="status-icon shield">🛡️</div>
+          <div class="status-text">
+            <span>Active Policy</span>
+            <strong id="policyStatus">Global Coverage</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content-wrapper">
+      <!-- 1. Hero Section -->
+      <section class="hero-split">
+        <div class="hero-left">
+          <div class="badge">Next Gen Infrastructure</div>
+          <h1>Insurance That Works <br/><span class="glow-text">Before You Think</span></h1>
+          <p class="subtitle">Zero clicks, zero forms. InvisiSure monitors real-time context and activates micro-policies automatically via connected ecosystems.</p>
+          <p class="emotional-hook">"Insurance that protects you before you even realize the risk."</p>
+          <div class="cta-group hidden-cta" id="mainCta">
+            <button class="btn-glow">Start Demo Simulation <span>&rarr;</span></button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="floating-cards-container">
+            <!-- Simulated floating elements -->
+            <div class="float-card card-1">
+              <div class="card-icon">🚕</div>
+              <div class="card-content">
+                <h4>Cab Booking Detected</h4>
+                <p>Location: Downton</p>
+              </div>
+              <div class="card-action text-green">Activating Ride Cover...</div>
+            </div>
+            <div class="float-card card-2">
+              <div class="card-icon">✈️</div>
+              <div class="card-content">
+                <h4>Flight Delay Risk: High</h4>
+                <p>AI predicting 80% chance of delay.</p>
+              </div>
+              <div class="card-action text-blue">Pre-funded payout ready...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Scroll Based Storytelling (Timeline) -->
+      <section class="story-timeline" id="how-it-works">
+        <div class="section-title">
+          <h2>The Anatomy of Invisible Coverage</h2>
+        </div>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <div class="timeline-step step-1" data-statustext="Booking context detected..." data-score="88">
+            <div class="step-marker">01</div>
+            <div class="step-content">
+              <h3>Action Detected</h3>
+              <p>User connects API. InvisiSure monitors transactional events (payments, rides, flights).</p>
+            </div>
+          </div>
+          
+          <div class="timeline-step step-2" data-statustext="Analyzing contextual risk..." data-score="92">
+            <div class="step-marker">02</div>
+            <div class="step-content">
+              <h3>AI Decision Engine</h3>
+              <p>Our deep learning models assess contextual risk based on localized data, weather, and traffic conditions instantly.</p>
+              <!-- Explainable AI Visualizer -->
+              <div class="ai-decision-visual">
+                <div class="node source">Raw Data</div>
+                <div class="arrow glow-arrow"></div>
+                <div class="node processor pulse-bg">Risk Engine<br/><small>Rain + Night Time</small></div>
+                <div class="arrow glow-arrow"></div>
+                <div class="node target text-green">Micro-Premium: ₹4</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-step step-3" data-statustext="Policy dynamically minted." data-score="98">
+            <div class="step-marker">03</div>
+            <div class="step-content">
+              <h3>Instant Protection</h3>
+              <p>Dynamic insurance is provisioned transparently using smart contracts with zero manual intervention.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-step step-4" data-statustext="Payout approved instantly." data-score="100">
+            <div class="step-marker">04</div>
+            <div class="step-content">
+              <h3>Automated Payout</h3>
+              <p>Incident detected. Payout directly credited to wallet before the user even opens the app.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Z-Pattern Use Cases -->
+      <section class="use-cases" id="impact">
+        <div class="section-title">
+          <h2>Adaptive Scenarios</h2>
+        </div>
+        <div class="zigzag-grid">
+          
+          <div class="use-case-card left-align z-rotate-right">
+            <div class="image-wrapper" id="imgWrapper1">
+              <img src="/ride_share.png" alt="Ride Share Protective Shield" />
+            </div>
+            <div class="use-case-info">
+              <h3>Ride Share Protection</h3>
+              <p>Automatically triggers micro-health & luggage coverage the minute you hop in.</p>
+            </div>
+          </div>
+          
+          <div class="use-case-card right-align z-rotate-left">
+            <div class="use-case-info">
+              <h3>Gadget Geofencing</h3>
+              <p>Phone leaves home zone? Screen protection limit automatically increases dynamically.</p>
+            </div>
+            <div class="image-wrapper" id="imgWrapper2">
+               <img src="/gadget_geofence.png" alt="Gadget Geofencing" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Business Model Flow -->
+      <section class="business-model">
+         <div class="biz-container glass-panel">
+            <h2>The Micro Growth Engine</h2>
+            <div class="flowing-money">
+              <div class="stream-source">Every Transaction</div>
+              <div class="stream-line">
+                 <div class="particle p1"></div>
+                 <div class="particle p2"></div>
+                 <div class="particle p3"></div>
+              </div>
+              <div class="stream-target">Massive Scale Revenue</div>
+            </div>
+         </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
